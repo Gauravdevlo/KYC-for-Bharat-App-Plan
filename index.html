@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYC App for Bharat - Project Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Harmony -->
+    <!-- Application Structure Plan: The SPA is structured as a thematic, non-linear dashboard with a sticky top navigation, allowing users to jump to key sections: Vision, User Journey, Features, Technology, and Metrics. This structure was chosen over a linear report format to empower different stakeholders (e.g., designers, engineers, PMs) to directly access the information most relevant to them. The core of the experience is an interactive user journey flowchart and a visual prioritization matrix, which turn dense text into an engaging, explorable format, significantly enhancing usability and comprehension of the project plan. -->
+    <!-- Visualization & Content Choices: 
+        - Report Info: User Flow (5 screens) -> Goal: Organize -> Viz: Interactive Flowchart (HTML/CSS) -> Interaction: Click steps to reveal details -> Justification: Transforms a long text description into an intuitive, visual process map that is easy to follow.
+        - Report Info: Feature Prioritization Matrix -> Goal: Organize/Compare -> Viz: 2x2 Grid (HTML/CSS) -> Interaction: Hover effects for emphasis -> Justification: Provides a direct, scannable visual representation of strategic priorities, making it easier to grasp than a table.
+        - Report Info: On-Device vs. Server-Side Trade-offs -> Goal: Compare -> Viz: Interactive Cards (HTML/JS) -> Interaction: Click to expand and read rationale -> Justification: Reduces information overload by hiding complex details until the user requests them.
+        - Report Info: Success Metrics & Security -> Goal: Inform -> Viz: Card Layout (HTML/CSS) -> Interaction: Static display -> Justification: Clean and modern presentation for lists of key information.
+        - Library/Method: Vanilla JS for all interactions.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8; /* Warm Neutral Background */
+            color: #4A4A4A;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #C06A58; /* Subtle Terracotta Accent */
+            border-bottom-color: #C06A58;
+        }
+        .flow-step.active {
+            background-color: #EAE2D9;
+            border-color: #C06A58;
+        }
+        .flow-detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            opacity: 0;
+        }
+        .flow-detail.show {
+            max-height: 500px;
+            opacity: 1;
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in-out forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="sticky top-0 bg-white/80 backdrop-blur-lg z-50 shadow-sm">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <h1 class="text-xl font-bold text-gray-800">KYC App for Bharat</h1>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#vision" class="nav-link text-gray-600 font-medium pb-1">The Vision</a>
+                    <a href="#journey" class="nav-link text-gray-600 font-medium pb-1">User Journey</a>
+                    <a href="#features" class="nav-link text-gray-600 font-medium pb-1">Features</a>
+                    <a href="#tech" class="nav-link text-gray-600 font-medium pb-1">Technology</a>
+                    <a href="#metrics" class="nav-link text-gray-600 font-medium pb-1">Success & Security</a>
+                </div>
+                 <div class="md:hidden">
+                    <select id="mobile-nav" class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                        <option value="#vision">The Vision</option>
+                        <option value="#journey">User Journey</option>
+                        <option value="#features">Features</option>
+                        <option value="#tech">Technology</option>
+                        <option value="#metrics">Success & Security</option>
+                    </select>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <section id="vision" class="scroll-mt-20 py-10 fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">The Vision: Simple & Secure KYC for Everyone</h2>
+                <p class="mt-4 text-lg leading-8 text-gray-600">This section outlines the core mission: building a lightweight, trustworthy, and accessible KYC solution designed for the unique challenges of rural and semi-urban India.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 items-start">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-3">Executive Summary</h3>
+                    <p class="text-gray-700">The goal is to design a lightweight KYC mobile application prioritizing simplicity, offline functionality, and trust. The solution will cater to users with low-end smartphones, limited internet, and varying digital literacy. By leveraging a lean tech stack and thoughtful UX, we aim to deliver a seamless and secure onboarding experience.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-3">Meet the User: Lakshmi</h3>
+                    <div class="flex items-center space-x-4">
+                         <div class="text-4xl">👩🏽</div>
+                        <div>
+                             <p class="text-gray-700">Our target user is a 45-year-old from a tier-3 town, using her first smartphone. She has limited reading proficiency and is naturally cautious about digital transactions. Our design must build her confidence at every step.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="journey" class="scroll-mt-20 py-16 fade-in" style="animation-delay: 0.2s;">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">The User Journey</h2>
+                <p class="mt-4 text-lg leading-8 text-gray-600">Explore the app's simple, step-by-step process. Click on each step to see the design details and how we guide the user through their verification journey.</p>
+            </div>
+            <div class="lg:flex lg:space-x-8">
+                <div class="lg:w-1/3 space-y-4" id="flow-steps">
+                    <!-- Steps will be dynamically handled by JS -->
+                </div>
+                <div class="lg:w-2/3 mt-8 lg:mt-0 bg-white p-6 rounded-lg shadow-md border border-gray-200 min-h-[300px]" id="flow-details">
+                    <!-- Details will be dynamically injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="scroll-mt-20 py-16 fade-in" style="animation-delay: 0.4s;">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Innovative Features & Prioritization</h2>
+                <p class="mt-4 text-lg leading-8 text-gray-600">We are focused on features that build trust and ease of use. The matrix below shows how we prioritize development based on user value versus implementation effort.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-green-50 border-2 border-green-200 rounded-lg p-6">
+                    <h4 class="font-bold text-lg text-green-800">High Value, Low Effort (Quick Wins)</h4>
+                    <p class="mt-2 text-green-700"><strong>Trust-Building Explainer:</strong> A simple "Why?" button on each screen provides clear, LLM-generated explanations, building user confidence with minimal technical overhead.</p>
+                </div>
+                <div class="bg-blue-50 border-2 border-blue-200 rounded-lg p-6">
+                    <h4 class="font-bold text-lg text-blue-800">High Value, High Effort (Major Initiatives)</h4>
+                    <p class="mt-2 text-blue-700"><strong>Vernacular Voice Assistant:</strong> A full voice-guided experience for maximum accessibility. This is complex but offers the highest impact for users with low literacy.</p>
+                </div>
+                <div class="bg-yellow-50 border-2 border-yellow-200 rounded-lg p-6">
+                    <h4 class="font-bold text-lg text-yellow-800">Low Value, Low Effort (Fill-ins)</h4>
+                     <p class="mt-2 text-yellow-700">We will deprioritize minor enhancements to focus on high-impact features first. No items are planned here for the initial release.</p>
+                </div>
+                <div class="bg-red-50 border-2 border-red-200 rounded-lg p-6">
+                     <h4 class="font-bold text-lg text-red-800">Low Value, High Effort (Re-evaluate)</h4>
+                     <p class="mt-2 text-red-700"><strong>AI Document Helper:</strong> While useful, real-time conversational feedback on-device is resource-intensive. A simpler, non-AI version will be built for V1.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tech" class="scroll-mt-20 py-16 fade-in" style="animation-delay: 0.6s;">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Technology Strategy</h2>
+                <p class="mt-4 text-lg leading-8 text-gray-600">Our architecture is designed for performance on low-end devices and reliability in poor network conditions. Here are our key technical decisions.</p>
+            </div>
+             <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">On-Device vs. Server-Side Processing</h3>
+                    <div class="space-y-4" id="processing-tradeoffs">
+                        <!-- Tradeoff cards will be injected by JS -->
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Core Tech Stack</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start"><span class="mr-3 text-xl">📱</span><div><strong>Frontend (SDK):</strong> React Native for a cross-platform, lightweight build.</div></li>
+                        <li class="flex items-start"><span class="mr-3 text-xl">🧠</span><div><strong>On-Device AI:</strong> TensorFlow Lite for instant, offline document validation.</div></li>
+                        <li class="flex items-start"><span class="mr-3 text-xl">💾</span><div><strong>Local Storage:</strong> Encrypted SQLite to securely store data offline before upload.</div></li>
+                        <li class="flex items-start"><span class="mr-3 text-xl">⚙️</span><div><strong>Backend:</strong> Node.js on a serverless framework (AWS Lambda) for scalability.</div></li>
+                        <li class="flex items-start"><span class="mr-3 text-xl">☁️</span><div><strong>Cloud Services:</strong> AWS S3 for secure storage & Rekognition for accurate face matching.</div></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="metrics" class="scroll-mt-20 py-16 fade-in" style="animation-delay: 0.8s;">
+             <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">Success & Security</h2>
+                <p class="mt-4 text-lg leading-8 text-gray-600">Success will be measured by user completion and satisfaction, underpinned by a robust security framework that protects user data at every stage.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                 <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Measuring Success</h3>
+                    <ul class="space-y-2 text-gray-700 list-disc list-inside">
+                        <li><strong>Completion Rate:</strong> The percentage of users who successfully complete KYC. This is our north-star metric.</li>
+                        <li><strong>Time to Completion:</strong> Average time from start to finish.</li>
+                        <li><strong>Drop-off Funnel:</strong> Identifying where users abandon the process.</li>
+                        <li><strong>Retry Rate:</strong> How often users need to re-do a step.</li>
+                        <li><strong>User Satisfaction (NPS):</strong> A simple post-KYC survey.</li>
+                    </ul>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-md border border-gray-200">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Security Framework</h3>
+                    <ul class="space-y-2 text-gray-700 list-disc list-inside">
+                        <li><strong>Data in Transit:</strong> HTTPS with SSL pinning to prevent interception.</li>
+                        <li><strong>Data at Rest (On-Device):</strong> Military-grade encryption (SQLCipher) for all locally stored data.</li>
+                        <li><strong>Data at Rest (On-Server):</strong> AES-256 encryption for all documents in the cloud.</li>
+                        <li><strong>Spoofing Protection:</strong> A hybrid on-device (blink detection) and server-side (passive liveness) approach to prevent fraud.</li>
+                        <li><strong>SDK Security:</strong> Code obfuscation and anti-tampering measures.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    
+    const journeyData = [
+        {
+            title: "Screen 1: Welcome & Language",
+            icon: "👋",
+            details: `
+                <h4 class="text-xl font-semibold mb-2">Welcome & Language Selection</h4>
+                <p class="text-gray-600 mb-3">The first screen sets a welcoming tone and immediately addresses the language barrier.</p>
+                <ul class="list-disc list-inside space-y-1 text-gray-700">
+                    <li><strong>Content:</strong> Clear value proposition: "Verify your identity easily and safely."</li>
+                    <li><strong>UI:</strong> Large, accessible buttons with flags and symbols for major Indian languages.</li>
+                    <li><strong>Interaction:</strong> User selects their preferred language to continue.</li>
+                </ul>`
+        },
+        {
+            title: "Screen 2: Choose KYC Method",
+            icon: "🗂️",
+            details: `
+                <h4 class="text-xl font-semibold mb-2">Choose KYC Method</h4>
+                <p class="text-gray-600 mb-3">Users are presented with two clear paths, with guidance on the simplest option.</p>
+                <ul class="list-disc list-inside space-y-1 text-gray-700">
+                    <li><strong>Option A (Recommended):</strong> "Digilocker KYC" - Explained as the "fastest and easiest" method.</li>
+                    <li><strong>Option B:</strong> "Upload Documents" - Explained as "Take photos of your ID cards."</li>
+                    <li><strong>Fail-safe:</strong> A "Need Help?" button provides a short, explanatory video or audio clip.</li>
+                </ul>`
+        },
+        {
+            title: "Screen 3: Document Upload",
+            icon: "📷",
+            details: `
+                <h4 class="text-xl font-semibold mb-2">Document Upload Flow</h4>
+                <p class="text-gray-600 mb-3">This flow is highly guided to prevent errors and reduce frustration.</p>
+                <ul class="list-disc list-inside space-y-1 text-gray-700">
+                    <li><strong>Guidance:</strong> Camera view includes an overlay frame to guide document positioning.</li>
+                    <li><strong>On-Device ML:</strong> Real-time checks for glare, blur, and corners with instant feedback ("Move closer," "Hold steady").</li>
+                    <li><strong>Auto-Capture:</strong> The photo is taken automatically when conditions are ideal, removing a point of friction.</li>
+                    <li><strong>Review:</strong> Users confirm the image quality with a simple "Is this clear?" (Yes/No).</li>
+                </ul>`
+        },
+        {
+            title: "Screen 4: Face Authentication",
+            icon: "😊",
+            details: `
+                <h4 class="text-xl font-semibold mb-2">Face Authentication</h4>
+                <p class="text-gray-600 mb-3">A quick selfie with liveness check confirms the user's identity securely.</p>
+                <ul class="list-disc list-inside space-y-1 text-gray-700">
+                    <li><strong>Guidance:</strong> Simple animated instructions and text like "Now, we need a quick selfie."</li>
+                    <li><strong>Liveness Check:</strong> An intuitive action like "Please blink your eyes slowly" prevents fraud.</li>
+                    <li><strong>Feedback:</strong> A circular progress bar and a green checkmark indicate success.</li>
+                    <li><strong>Fail-safe:</strong> Clear reasons are provided on failure ("Too dark," "Move face inside circle") with a retry option.</li>
+                </ul>`
+        },
+        {
+            title: "Screen 5: Submission & Confirmation",
+            icon: "✅",
+            details: `
+                <h4 class="text-xl font-semibold mb-2">Submission & Confirmation</h4>
+                <p class="text-gray-600 mb-3">The final screen provides clear status updates and handles offline scenarios gracefully.</p>
+                <ul class="list-disc list-inside space-y-1 text-gray-700">
+                    <li><strong>UI:</strong> A simple status tracker shows progress: "Documents Submitted," "Verification Pending," "Completed."</li>
+                    <li><strong>Offline Handling:</strong> If the user is offline, the message changes to: "Your documents are saved securely and will be uploaded when you are back online." This builds trust and ensures no data is lost.</li>
+                </ul>`
+        }
+    ];
+
+    const tradeOffData = [
+        {
+            title: "Document Quality Check",
+            location: "On-Device",
+            rationale: "Provides instant feedback to the user, works offline, and saves bandwidth by preventing bad uploads. The UX improvement is worth the slight increase in SDK size."
+        },
+        {
+            title: "Liveness Check",
+            location: "Hybrid",
+            rationale: "A simple on-device check (e.g., blink detection) deters basic fraud. The captured video is then sent to the server for more advanced anti-spoofing analysis, balancing speed with security."
+        },
+        {
+            title: "Face Match",
+            location: "Server-Side",
+            rationale: "Ensures higher accuracy and is more secure as face templates are not stored on the user's device. Security and accuracy are paramount for this critical step."
+        },
+        {
+            title: "OCR Extraction",
+            location: "Server-Side",
+            rationale: "Leverages more powerful and accurate OCR engines on the server, minimizing data entry errors. This is critical for the integrity of the collected data."
+        }
+    ];
+
+    const flowStepsContainer = document.getElementById('flow-steps');
+    const flowDetailsContainer = document.getElementById('flow-details');
+
+    journeyData.forEach((item, index) => {
+        const stepEl = document.createElement('div');
+        stepEl.className = 'flow-step cursor-pointer p-4 border-2 border-gray-200 rounded-lg flex items-center space-x-4 transition-all duration-300 hover:bg-gray-100';
+        stepEl.dataset.index = index;
+        stepEl.innerHTML = `
+            <div class="text-3xl">${item.icon}</div>
+            <div>
+                <span class="font-semibold text-lg text-gray-800">${item.title}</span>
+            </div>
+        `;
+        flowStepsContainer.appendChild(stepEl);
+    });
+
+    function updateJourneyContent(index) {
+        flowDetailsContainer.innerHTML = journeyData[index].details;
+        document.querySelectorAll('.flow-step').forEach((step, i) => {
+            if (i === index) {
+                step.classList.add('active');
+            } else {
+                step.classList.remove('active');
+            }
+        });
+    }
+
+    flowStepsContainer.addEventListener('click', (e) => {
+        const step = e.target.closest('.flow-step');
+        if (step) {
+            const index = parseInt(step.dataset.index);
+            updateJourneyContent(index);
+        }
+    });
+    
+    updateJourneyContent(0);
+
+    const tradeOffsContainer = document.getElementById('processing-tradeoffs');
+    tradeOffData.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'border border-gray-200 rounded-lg overflow-hidden bg-white cursor-pointer';
+        card.innerHTML = `
+            <div class="p-4">
+                <div class="flex justify-between items-center">
+                    <h5 class="text-lg font-semibold text-gray-800">${item.title}</h5>
+                    <span class="text-sm font-medium px-2 py-1 rounded-full ${item.location === 'On-Device' ? 'bg-blue-100 text-blue-800' : 'bg-purple-100 text-purple-800'}">${item.location}</span>
+                </div>
+                <div class="flow-detail pt-2">
+                    <p class="text-gray-600">${item.rationale}</p>
+                </div>
+            </div>
+        `;
+        tradeOffsContainer.appendChild(card);
+        card.addEventListener('click', () => {
+             card.querySelector('.flow-detail').classList.toggle('show');
+        });
+    });
+
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                navLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href').substring(1) === entry.target.id);
+                });
+            }
+        });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+
+    sections.forEach(section => {
+        observer.observe(section);
+    });
+
+    const mobileNav = document.getElementById('mobile-nav');
+    mobileNav.addEventListener('change', (e) => {
+        const targetId = e.target.value;
+        document.querySelector(targetId).scrollIntoView({ behavior: 'smooth' });
+    });
+});
+</script>
+
+</body>
+</html>
